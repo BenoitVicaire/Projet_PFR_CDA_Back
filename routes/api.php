@@ -10,5 +10,6 @@ Route::get('/user', function (Request $request) {
 
 Route::post('/register',[AuthController::class,'register']);
 
-Route::post('/login', [AuthController::class, 'login']);
+// 5 tentatives par fenêtre de 15 minutes, puis 429 (issue #5)
+Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:5,15');
 

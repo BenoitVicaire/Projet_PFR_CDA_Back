@@ -33,8 +33,9 @@ class AuthController extends Controller
 			return response()->json(['message' => 'Identifiant de connexion invalide'], 401);
 		}
 
-		// Emettre un token ?
-		$token = $user->createToken('auth')->plainTextToken;
+		// Durée du token : 30 jours si "se souvenir de moi", sinon 1 jour
+		$expiresAt = $request->boolean('remember_me') ? now()->addDays(30) : now()->addDay();
+		$token = $user->createToken('auth', ['*'], $expiresAt)->plainTextToken;
 		// Return token et userRessource
 		return response()->json([
 			'token' => $token,
