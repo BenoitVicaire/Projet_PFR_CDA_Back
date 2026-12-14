@@ -8,6 +8,7 @@ use App\Http\Requests\RegisterRequest;
 use App\Models\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 
@@ -30,6 +31,14 @@ class AuthController extends Controller
 		$token = $user->createToken('auth')->plainTextToken;
 
 		return response()->json(['token' => $token], 201);
+	}
+
+	public function logout(Request $request): Response
+	{
+		// Seul le token de cette requête est supprimé : les autres appareils restent connectés.
+		$request->user()->currentAccessToken()->delete();
+
+		return response()->noContent();
 	}
 
 	public function login(LoginRequest $request): JsonResponse{
