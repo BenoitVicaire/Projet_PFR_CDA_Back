@@ -22,7 +22,9 @@ class OperationDeleteTest extends TestCase
         $this->deleteJson("/api/operations/{$operation->id}")->assertNoContent();
 
         $this->assertSoftDeleted($operation);
-        $this->getJson('/api/operations')->assertJsonCount(0, 'data');
+        // Elle reste dans la liste, marquée comme supprimée.
+        $response = $this->getJson('/api/operations')->assertJsonCount(1, 'data');
+        $this->assertNotNull($response->json('data.0.deleted_at'));
     }
 
     public function testDeleteOperationOfAnotherUserExpectStatus404(): void
