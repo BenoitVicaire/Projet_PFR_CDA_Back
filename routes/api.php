@@ -28,6 +28,7 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::get('/budgets', [BudgetController::class, 'index']);
     Route::post('/budgets', [BudgetController::class, 'store']);
+    Route::post('/budgets/batch', [BudgetController::class, 'saveMany']);
     Route::get('/budgets/{budget}', [BudgetController::class, 'show']);
     Route::patch('/budgets/{budget}', [BudgetController::class, 'update']);
     Route::delete('/budgets/{budget}', [BudgetController::class, 'destroy']);
