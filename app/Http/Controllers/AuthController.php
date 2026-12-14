@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Actions\CreateDefaultCategories;
 use App\Http\Requests\LoginRequest;
 use App\Http\Requests\RegisterRequest;
+use App\Http\Resources\UserResource;
 use App\Models\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -57,7 +58,7 @@ class AuthController extends Controller
 		// Return token et userRessource
 		return response()->json([
 			'token' => $token,
-			'user' => $user
+			'user' => new UserResource($user)
 		]);
 	}
 }
