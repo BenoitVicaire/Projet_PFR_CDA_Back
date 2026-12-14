@@ -19,18 +19,23 @@ class OperationListTest extends TestCase
         $category = Category::factory()->income()->for($user)->create();
         $old = Operation::factory()->for($category)->create(['operation_date' => '2026-01-05']);
         $recent = Operation::factory()->for($category)->create(['operation_date' => '2026-03-05']);
-        Operation::factory()->for($category)->create()->delete(); // supprimée
+        $deleted = Operation::factory()->for($category)->create(['operation_date' => '2026-02-05']);
+        $deleted->delete();
         Operation::factory()->create(); // un autre utilisateur
 
         Sanctum::actingAs($user);
 
-        $this->getJson('/api/operations')
+        $response = $this->getJson('/api/operations')
             ->assertOk()
-            ->assertJsonCount(2, 'data')
+            ->assertJsonCount(3, 'data')
             ->assertJsonPath('data.0.id', $recent->id)
-            ->assertJsonPath('data.1.id', $old->id)
+            ->assertJsonPath('data.1.id', $deleted->id)
+            ->assertJsonPath('data.2.id', $old->id)
             ->assertJsonPath('data.0.type', 'income')
-            ->assertJsonPath('data.0.date', '2026-03-05');
+            ->assertJsonPath('data.0.date', '2026-03-05')
+            ->assertJsonPath('data.0.deleted_at', null);
+
+        $this->assertNotNull($response->json('data.1.deleted_at'));
     }
 
     public function testListOperationsWithoutTokenExpectStatus401(): void
