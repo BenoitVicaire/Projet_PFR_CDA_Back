@@ -3,8 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Http\Resources\OperationResource;
+use App\Models\Operation;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
+use Illuminate\Support\Facades\Gate;
 
 class OperationController extends Controller
 {
@@ -18,5 +20,12 @@ class OperationController extends Controller
             ->get();
 
         return OperationResource::collection($operations);
+    }
+
+    public function show(Operation $operation): OperationResource
+    {
+        Gate::authorize('view', $operation);
+
+        return new OperationResource($operation);
     }
 }
