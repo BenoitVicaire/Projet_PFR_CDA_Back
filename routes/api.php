@@ -30,5 +30,6 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/budgets', [BudgetController::class, 'store']);
     Route::get('/budgets/{budget}', [BudgetController::class, 'show']);
     Route::patch('/budgets/{budget}', [BudgetController::class, 'update']);
+    Route::delete('/budgets/{budget}', [BudgetController::class, 'destroy']);
 
 });
