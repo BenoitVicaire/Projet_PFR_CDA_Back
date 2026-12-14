@@ -27,6 +27,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::apiResource('operations', OperationController::class);
 
     Route::get('/budgets', [BudgetController::class, 'index']);
+    Route::post('/budgets', [BudgetController::class, 'store']);
     Route::get('/budgets/{budget}', [BudgetController::class, 'show']);
 
 });
