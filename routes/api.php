@@ -17,6 +17,8 @@ Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:5,
 
 Route::post('/forgot-password', [PasswordResetController::class, 'sendLink'])->middleware('throttle:5,15');
 
+Route::post('/reset-password', [PasswordResetController::class, 'reset'])->middleware('throttle:5,15');
+
 Route::middleware('auth:sanctum')->group(function () {
     Route::get('/user', fn (Request $request) => new UserResource($request->user()));
 
