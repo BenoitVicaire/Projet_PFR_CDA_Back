@@ -45,4 +45,10 @@ class User extends Authenticatable
 			'consent_date' => 'datetime',
         ];
     }
+
+    /** @return HasManyThrough<Budget, Category, $this> */
+    public function budgets(): HasManyThrough
+    {
+        return $this->hasManyThrough(Budget::class, Category::class);
+    }
 }
