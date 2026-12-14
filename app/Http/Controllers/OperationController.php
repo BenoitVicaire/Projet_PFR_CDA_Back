@@ -9,6 +9,7 @@ use App\Models\Operation;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
+use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Gate;
 
 class OperationController extends Controller
@@ -45,5 +46,15 @@ class OperationController extends Controller
 
         // La catégorie a pu changer : on la recharge pour renvoyer le bon type.
         return new OperationResource($operation->load('category'));
+    }
+
+    public function destroy(Operation $operation): Response
+    {
+        Gate::authorize('delete', $operation);
+
+        // Suppression logique : seul deleted_at est renseigné (EF-B02).
+        $operation->delete();
+
+        return response()->noContent();
     }
 }
