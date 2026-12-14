@@ -18,5 +18,5 @@ Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:5,
 Route::middleware('auth:sanctum')->group(function () {
     Route::get('/categories', [CategoryController::class, 'index']);
 
-    Route::apiResource('operations', OperationController::class)->only(['index']);
+    Route::apiResource('operations', OperationController::class)->only(['index', 'show']);
 });
