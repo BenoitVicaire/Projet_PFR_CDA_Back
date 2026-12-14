@@ -5,9 +5,11 @@ namespace App\Http\Controllers;
 use App\Actions\CreateDefaultCategories;
 use App\Http\Requests\LoginRequest;
 use App\Http\Requests\RegisterRequest;
+use App\Http\Resources\UserResource;
 use App\Models\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 
@@ -32,6 +34,14 @@ class AuthController extends Controller
 		return response()->json(['token' => $token], 201);
 	}
 
+	public function logout(Request $request): Response
+	{
+		// Seul le token de cette requête est supprimé : les autres appareils restent connectés.
+		$request->user()->currentAccessToken()->delete();
+
+		return response()->noContent();
+	}
+
 	public function login(LoginRequest $request): JsonResponse{
 
 		// Récuperer l'objet user depuis le mail
@@ -48,7 +58,7 @@ class AuthController extends Controller
 		// Return token et userRessource
 		return response()->json([
 			'token' => $token,
-			'user' => $user
+			'user' => new UserResource($user)
 		]);
 	}
 }
