@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreOperationRequest;
+use App\Http\Requests\UpdateOperationRequest;
 use App\Http\Resources\OperationResource;
 use App\Models\Operation;
 use Illuminate\Http\JsonResponse;
@@ -36,5 +37,13 @@ class OperationController extends Controller
         Gate::authorize('view', $operation);
 
         return new OperationResource($operation);
+    }
+
+    public function update(UpdateOperationRequest $request, Operation $operation): OperationResource
+    {
+        $operation->update($request->toAttributes());
+
+        // La catégorie a pu changer : on la recharge pour renvoyer le bon type.
+        return new OperationResource($operation->load('category'));
     }
 }
