@@ -23,6 +23,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/user', fn (Request $request) => new UserResource($request->user()));
 
     Route::patch('/user', [AccountController::class, 'update']);
+    Route::delete('/user', [AccountController::class, 'destroy']);
 
     Route::post('/logout', [AuthController::class, 'logout']);
 
