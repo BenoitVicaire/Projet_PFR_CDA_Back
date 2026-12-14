@@ -19,5 +19,8 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::get('/categories', [CategoryController::class, 'index']);
 
+	Route::post('/categories', [CategoryController::class, 'store']);
+
     Route::apiResource('operations', OperationController::class);
+
 });
