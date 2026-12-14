@@ -3,8 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Http\Resources\BudgetResource;
+use App\Models\Budget;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
+use Illuminate\Support\Facades\Gate;
 
 class BudgetController extends Controller
 {
@@ -19,5 +21,12 @@ class BudgetController extends Controller
             ->get();
 
         return BudgetResource::collection($budgets);
+    }
+
+    public function show(Budget $budget): BudgetResource
+    {
+        Gate::authorize('view', $budget);
+
+        return new BudgetResource($budget);
     }
 }
