@@ -16,8 +16,10 @@ class OperationController extends Controller
 {
     public function index(Request $request): AnonymousResourceCollection
     {
-        // Les opérations supprimées sont exclues par SoftDeletes.
+        // Les opérations supprimées sont renvoyées avec leur deleted_at : l'export
+        // des données les inclut, et le front les masque dans ses écrans.
         $operations = $request->user()->operations()
+            ->withTrashed()
             ->with('category')
             ->latest('operation_date')
             ->latest('operations.id')
