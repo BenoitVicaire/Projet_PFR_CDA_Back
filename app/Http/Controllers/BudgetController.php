@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\SaveBudgetsRequest;
 use App\Http\Requests\StoreBudgetRequest;
 use App\Http\Requests\UpdateBudgetRequest;
 use App\Http\Resources\BudgetResource;
@@ -10,6 +11,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Http\Response;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 
 class BudgetController extends Controller
@@ -54,6 +56,22 @@ class BudgetController extends Controller
         Gate::authorize('delete', $budget);
 
         $budget->delete();
+
+        return response()->noContent();
+    }
+
+    public function saveMany(SaveBudgetsRequest $request): Response
+    {
+        // Tout est écrit, ou rien.
+        DB::transaction(function () use ($request) {
+            foreach ($request->validated('updates') as $update) {
+                Budget::whereKey($update['id'])->update(['cap_cents' => $update['cap_cents']]);
+            }
+
+            foreach ($request->validated('creations') as $creation) {
+                Budget::create($creation);
+            }
+        });
 
         return response()->noContent();
     }
