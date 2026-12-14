@@ -2,21 +2,30 @@
 
 namespace App\Http\Controllers;
 
+use App\Actions\CreateDefaultCategories;
 use App\Http\Requests\LoginRequest;
 use App\Http\Requests\RegisterRequest;
 use App\Models\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 
 class AuthController extends Controller
 {
-    public function register(RegisterRequest $request): JsonResponse
+    public function register(RegisterRequest $request, CreateDefaultCategories $createDefaultCategories): JsonResponse
 	{
-		$user = User::create([
-			...$request->validated(),
-			'consent_date' => now(),
-		]);
+		// Tout ou rien : pas de compte sans ses catégories par défaut.
+		$user = DB::transaction(function () use ($request, $createDefaultCategories) {
+			$user = User::create([
+				...$request->validated(),
+				'consent_date' => now(),
+			]);
+
+			$createDefaultCategories($user);
+
+			return $user;
+		});
 
 		$token = $user->createToken('auth')->plainTextToken;
 
