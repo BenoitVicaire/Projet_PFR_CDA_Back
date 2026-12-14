@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\BudgetController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\OperationController;
 use App\Http\Resources\UserResource;
@@ -24,5 +25,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::delete('/categories/{category}', [CategoryController::class, 'destroy']);
 
     Route::apiResource('operations', OperationController::class);
+
+    Route::get('/budgets', [BudgetController::class, 'index']);
 
 });
