@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\StoreOperationRequest;
 use App\Http\Resources\OperationResource;
 use App\Models\Operation;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Support\Facades\Gate;
@@ -20,6 +22,13 @@ class OperationController extends Controller
             ->get();
 
         return OperationResource::collection($operations);
+    }
+
+    public function store(StoreOperationRequest $request): JsonResponse
+    {
+        $operation = Operation::create($request->toAttributes());
+
+        return (new OperationResource($operation))->response()->setStatusCode(201);
     }
 
     public function show(Operation $operation): OperationResource
